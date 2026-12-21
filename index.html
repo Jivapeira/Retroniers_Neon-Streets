@@ -259,7 +259,7 @@ const TRACKS={menu:['assets/MenuBG.mp3'],game:['assets/GoblinWub1.mp3','assets/G
 let mcur=null,mkey='',mbuf={},gt=0;
 function mload(url){return mbuf[url]||(mbuf[url]=fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,b=>res({b}),rej))).catch(()=>{
  // fallback (e.g. opened via file://): plain <audio> element, no WebAudio routing
- return new Promise(res=>{const el=new Audio(url);el.loop=true;el.preload='auto';el.oncanplaythrough=()=>res({el});el.onerror=()=>res(null);el.load()})}))}
+ return new Promise(res=>{const el=new Audio(url);el.loop=true;el.preload='auto';el.oncanplaythrough=()=>res({el});el.onerror=()=>{console.warn('[music] could not load',new URL(url,location.href).href);res(null)};el.load()})}))}
 function mstop(o){if(!o)return;if(o.el){let v=o.el.volume;const iv=setInterval(()=>{v-=.004;if(v<=0.001){clearInterval(iv);o.el.pause()}else o.el.volume=v},50)}else{const T=AC.currentTime;o.gn.gain.cancelScheduledValues(T);o.gn.gain.setTargetAtTime(0,T,.3);o.s.stop(T+2.2)}}
 function music(){if(!AC)return;if(!mg){mg=AC.createGain();mg.gain.value=mm?0:MV;mg.connect(AC.destination)}
  const want=state=='play'?'game':'menu',key=want=='game'?'g'+gt:'m';if(key==mkey)return;mkey=key;
