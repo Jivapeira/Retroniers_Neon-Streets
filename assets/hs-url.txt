@@ -1,0 +1,3 @@
+# Paste your Google Apps Script web app URL on the line below (it starts with https://script.google.com/)
+# Leave this file without a URL to keep high scores local only.
+https://script.google.com/macros/s/AKfycbylYJhj6XTZi52AsgA60hTeJ_wyAVOI0LWi5MHSaqSX4YpdhkMWpuDWS-h58ZS-vriU/exec
